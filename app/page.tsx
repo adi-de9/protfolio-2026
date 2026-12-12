@@ -4,7 +4,6 @@ import { useState, useCallback } from 'react';
 import { Project } from './types/portfolio';
 import { SoundProvider } from './hooks/use-sound-fx';
 import SmoothScroll from './components/portfolio/SmoothScroll';
-import CustomCursor from './components/ui/CustomCursor';
 import ToastNotification from './components/ui/ToastNotification';
 import BottomSheetDrawer from './components/ui/BottomSheetDrawer';
 import Header from './components/portfolio/Header';
@@ -14,6 +13,7 @@ import ProjectsSection from './components/portfolio/ProjectsSection';
 import ExperienceSection from './components/portfolio/ExperienceSection';
 import SkillsSection from './components/portfolio/SkillsSection';
 import ContactSection from './components/portfolio/ContactSection';
+import GameSection from './components/portfolio/GameSection';
 import MobileNavDock from './components/portfolio/MobileNavDock';
 
 export default function Home() {
@@ -67,9 +67,6 @@ export default function Home() {
       {/* Lenis Smooth Scrolling (Native Touch Scroll Preserved) */}
       <SmoothScroll />
 
-      {/* Dual-Layer Precision & Magnetic Custom Cursor */}
-      <CustomCursor />
-
       {/* Floating Toast Notification */}
       <ToastNotification message={toastMessage} />
 
@@ -77,9 +74,7 @@ export default function Home() {
       <Header onCopyEmail={copyEmail} />
 
       {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8">
-        <Hero />
-      </main>
+      <Hero />
 
       {/* Editorial Tech Stack Marquee Ribbon */}
       <MarqueeRibbon />
@@ -90,6 +85,7 @@ export default function Home() {
         <ExperienceSection />
         <SkillsSection />
         <ContactSection onCopyEmail={copyEmail} />
+        <GameSection />
       </main>
 
       {/* Mobile Thumb-Zone Navigation Dock */}

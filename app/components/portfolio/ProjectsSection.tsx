@@ -80,14 +80,14 @@ function ProjectCard({ project, onCardClick }: ProjectCardProps) {
 
       <div className="relative z-10">
         {project.imageUrl && (
-          <div className="relative w-full h-44 sm:h-52 mb-5 rounded-xl overflow-hidden bg-obsidian border border-white/5">
+          <div className="relative -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 mb-6 h-60 sm:h-72 lg:h-80 overflow-hidden bg-obsidian border-b border-white/5">
             <img
               src={project.imageUrl}
               alt={project.title}
               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/15 to-transparent pointer-events-none" />
           </div>
         )}
 

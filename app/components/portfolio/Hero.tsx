@@ -8,7 +8,23 @@ export default function Hero() {
   const { playSound } = useSound();
 
   return (
-    <section id="overview" className="pt-6 pb-12 lg:py-16 hairline-b scroll-mt-14">
+    <section
+      id="overview"
+      className="relative overflow-hidden pt-6 pb-12 lg:py-16 hairline-b scroll-mt-14"
+    >
+      {/* Hero Background Image */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
+        style={{ backgroundImage: "url('/hero-bg.jpg')" }}
+      />
+      {/* Light Gradient Overlay for Soft Edge Blend */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/20 via-black/15 to-obsidian/75"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Editorial Intro & Key Highlights */}
         <div className="lg:col-span-7 order-2 lg:order-1 space-y-6">
@@ -33,60 +49,18 @@ export default function Hero() {
             cloud infrastructure, and mobile apps.
           </h1>
 
-          {/* Primary Action Links with Awwwards Full Interaction Arc */}
+          {/* Primary Action Link */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#projects"
-              onClick={() => playSound('tap')}
-              className="btn-awwwards h-12 px-6 rounded-xl bg-vermilion text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 hover:bg-alabaster hover:text-obsidian transition active:scale-95"
-              data-cursor="Explore"
-            >
-              <span>View Selected Projects</span>
-              <svg
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-            </a>
-
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playSound('tap')}
-              className="btn-awwwards h-12 px-4 rounded-xl bg-charcoal hairline-box text-alabaster font-mono text-xs flex items-center justify-center gap-2 hover:border-vermilion active:scale-95"
-              data-cursor="GitHub"
-            >
-              <span>github.com/adi-de9</span>
-              <span className="text-stone">↗</span>
-            </a>
-
-            <a
-              href={SOCIAL_LINKS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playSound('tap')}
-              className="btn-awwwards h-12 px-4 rounded-xl bg-charcoal hairline-box text-alabaster font-mono text-xs flex items-center justify-center gap-2 hover:border-vermilion active:scale-95"
-              data-cursor="LinkedIn"
-            >
-              <span>linkedin.com/in/adi-de9</span>
-              <span className="text-stone">↗</span>
-            </a>
-
             <a
               href={SOCIAL_LINKS.resume}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playSound('tap')}
-              className="btn-awwwards h-12 px-4 rounded-xl bg-charcoal hairline-box text-alabaster font-mono text-xs flex items-center justify-center gap-2 hover:border-vermilion active:scale-95"
+              className="btn-awwwards h-12 px-5 rounded-xl bg-vermilion text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 hover:bg-alabaster hover:text-obsidian transition active:scale-95"
               data-cursor="Resume"
             >
               <span>Resume (PDF)</span>
-              <span className="text-stone">↗</span>
+              <span>↗</span>
             </a>
           </div>
 
@@ -131,6 +105,7 @@ export default function Hero() {
         <div className="lg:col-span-5 order-1 lg:order-2">
           <StudioDeskCard />
         </div>
+      </div>
       </div>
     </section>
   );
